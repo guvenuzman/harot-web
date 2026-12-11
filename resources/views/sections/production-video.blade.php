@@ -5,7 +5,7 @@
 @endphp
 <div class="vid">
   @if ($mp4)
-    <video id="prod-video" src="{{ $mp4 }}" poster="{{ $poster }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ __('Harot üretim tesisinden görüntüler') }}"></video>
+    <video id="prod-video" src="{{ $mp4 }}" poster="{{ $poster }}" muted loop playsinline preload="none" data-autoplay aria-label="{{ __('Harot üretim tesisinden görüntüler') }}"></video>
     <button class="tag" type="button" data-video-toggle="prod-video" data-play="▶ {{ __('Üretim videosunu oynat') }}" data-pause="❚❚ {{ __('Videoyu duraklat') }}">{{ __('Üretim videosu') }}</button>
   @else
     <img src="{{ $poster }}" alt="{{ __('Harot tesisinde dolum hattı') }}">
