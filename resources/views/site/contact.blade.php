@@ -17,6 +17,7 @@
         <a class="btn btn-primary" href="{{ lroute('quote') }}">{{ __('Üretim teklifi alın') }}</a>
         <a class="btn btn-ghost" href="{{ setting('contact.maps_url', 'https://www.google.com/maps/search/?api=1&query='.rawurlencode('Topçular, Aspendos Blv. No:157, 07300 Muratpaşa/Antalya')) }}" target="_blank" rel="noopener">{{ __('Yol tarifi al') }}</a>
       </div>
+      @include('partials.legal-note')
     </div>
     <div class="panel panel-dark dark sister-panel">
       <p class="eyebrow">{{ __('Markamız') }}</p>

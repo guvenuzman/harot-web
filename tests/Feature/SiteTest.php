@@ -26,10 +26,10 @@ class SiteTest extends TestCase
 
     public function test_public_pages_render_in_both_languages(): void
     {
-        foreach (['/', '/fason-uretim', '/urun-gruplari', '/urun-gruplari/cilt-bakim', '/kalite-ve-belgeler', '/kurumsal', '/iletisim', '/teklif-al', '/cerez-politikasi',
-            '/en', '/en/contract-manufacturing', '/en/product-groups', '/en/product-groups/sabunlar', '/en/quality-and-certificates', '/en/about-us', '/en/contact', '/en/get-a-quote',
-            '/ru', '/ru/contract-manufacturing', '/ru/product-groups', '/ru/product-groups/cilt-bakim', '/ru/quality-and-certificates', '/ru/about-us', '/ru/contact', '/ru/get-a-quote',
-            '/ar', '/ar/contract-manufacturing', '/ar/product-groups', '/ar/product-groups/sabunlar', '/ar/quality-and-certificates', '/ar/about-us', '/ar/contact', '/ar/get-a-quote'] as $url) {
+        foreach (['/', '/fason-uretim', '/urun-gruplari', '/urun-gruplari/cilt-bakim', '/kalite-ve-belgeler', '/kurumsal', '/iletisim', '/teklif-al', '/kvkk', '/cerez-politikasi',
+            '/en', '/en/contract-manufacturing', '/en/product-groups', '/en/product-groups/sabunlar', '/en/quality-and-certificates', '/en/about-us', '/en/contact', '/en/get-a-quote', '/en/kvkk', '/en/cerez-politikasi',
+            '/ru', '/ru/contract-manufacturing', '/ru/product-groups', '/ru/product-groups/cilt-bakim', '/ru/quality-and-certificates', '/ru/about-us', '/ru/contact', '/ru/get-a-quote', '/ru/kvkk', '/ru/cerez-politikasi',
+            '/ar', '/ar/contract-manufacturing', '/ar/product-groups', '/ar/product-groups/sabunlar', '/ar/quality-and-certificates', '/ar/about-us', '/ar/contact', '/ar/get-a-quote', '/ar/kvkk', '/ar/cerez-politikasi'] as $url) {
             $this->get($url)->assertOk();
         }
         $this->get('/en')->assertSee('lang="en"', false)->assertSee('hreflang="tr"', false)->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);
@@ -46,9 +46,34 @@ class SiteTest extends TestCase
 
     public function test_inactive_and_unknown_pages_are_404(): void
     {
-        $this->get('/kvkk')->assertNotFound();          // taslak, yayında değil
         $this->get('/kurumsal-olmayan')->assertNotFound();
         $this->get('/de')->assertNotFound();
+    }
+
+    public function test_legal_pages_and_form_links(): void
+    {
+        $this->get('/kvkk')
+            ->assertOk()
+            ->assertSee('Harot Kozmetik Ltd. Şti.')
+            ->assertSee('Topçular, Aspendos Blv. No:157')
+            ->assertSee('07300 Muratpaşa / Antalya')
+            ->assertSee('info@harotkozmetik.com')
+            ->assertSee('Son güncelleme: 29.12.2026')
+            ->assertSee('6698')
+            ->assertDontSee('[Taslak');
+
+        $this->get('/cerez-politikasi')
+            ->assertOk()
+            ->assertSee('harot-kozmetik-session')
+            ->assertSee('XSRF-TOKEN')
+            ->assertSee('Son güncelleme: 29.12.2026');
+
+        $this->get('/en/kvkk')->assertSee('The Turkish text of this notice is authoritative.');
+        $this->get('/ar/cerez-politikasi')->assertSee('harot-kozmetik-session');
+
+        $this->get('/teklif-al')->assertSee('/kvkk', false)->assertSee('/cerez-politikasi', false);
+        $this->get('/iletisim')->assertSee('/kvkk', false)->assertSee('/cerez-politikasi', false);
+        $this->get('/')->assertSee('/kvkk', false)->assertSee('/cerez-politikasi', false);
     }
 
     public function test_quote_form_saves_and_mails(): void

@@ -51,6 +51,7 @@
     <span>{{ __('Mesajınız') }}</span>
     <textarea name="message" rows="4" maxlength="3000">{{ old('message') }}</textarea>
   </label>
+  @include('partials.legal-note')
   <label class="check">
     <input type="checkbox" name="kvkk" value="1" required @checked(old('kvkk')) @error('kvkk') aria-invalid="true" @enderror>
     <span>{{ tsetting('forms.kvkk_text', __('Kişisel verilerimin talebime dönüş yapılması amacıyla işlenmesine ilişkin aydınlatma metnini okudum, onaylıyorum.')) }}

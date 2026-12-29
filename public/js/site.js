@@ -65,6 +65,14 @@
     }
   }
 
+  document.querySelectorAll('.prose table').forEach(function (table) {
+    if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
   var f = document.querySelector('[data-focus]');
   if (f) f.focus();
 })();
