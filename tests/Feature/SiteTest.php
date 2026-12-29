@@ -38,6 +38,24 @@ class SiteTest extends TestCase
         $this->get('/sitemap.xml')->assertOk()->assertSee('/en/product-groups/cilt-bakim')->assertSee('/ru/product-groups/cilt-bakim')->assertSee('/ar/product-groups/cilt-bakim');
     }
 
+    public function test_social_links_appear_in_all_locales(): void
+    {
+        $instagram = 'https://www.instagram.com/haremskozmetik/';
+        $facebook = 'https://www.facebook.com/harotkozmetik';
+
+        foreach (['/' => 'Instagram', '/en' => 'Instagram', '/ru' => 'Instagram', '/ar' => 'إنستغرام'] as $url => $instagramLabel) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee($instagram, false)
+                ->assertSee($facebook, false)
+                ->assertSee('aria-label="'.$instagramLabel.'"', false)
+                ->assertSee('rel="noopener"', false)
+                ->assertSee('"sameAs":["'.$instagram.'","'.$facebook.'"]', false);
+        }
+
+        $this->get('/ar')->assertSee('dir="rtl"', false)->assertSee('aria-label="فيسبوك"', false);
+    }
+
     public function test_admin_content_falls_back_to_english_for_ru_and_ar(): void
     {
         $this->get('/ru/product-groups/cilt-bakim')->assertSee('Skin Care')->assertDontSee('Cilt Bakım');

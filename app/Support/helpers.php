@@ -107,6 +107,29 @@ if (! function_exists('upload_url')) {
     }
 }
 
+if (! function_exists('social_links')) {
+    /**
+     * Sosyal medya bağlantıları: panel değeri doluysa o, değilse config varsayılanı.
+     *
+     * @return array<string, string>
+     */
+    function social_links(): array
+    {
+        $stored = (array) setting('social', []);
+        $defaults = (array) config('site.social', []);
+        $links = [];
+
+        foreach (array_unique([...array_keys($defaults), ...array_keys($stored)]) as $network) {
+            $url = filled($stored[$network] ?? null) ? $stored[$network] : ($defaults[$network] ?? null);
+            if (filled($url) && is_string($url)) {
+                $links[$network] = $url;
+            }
+        }
+
+        return $links;
+    }
+}
+
 if (! function_exists('wa_link')) {
     function wa_link(?string $text = null): string
     {
