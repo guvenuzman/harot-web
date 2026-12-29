@@ -31,26 +31,33 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/icon-32.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('img/icon-180.png') }}">
 <link rel="preload" href="{{ asset('fonts/manrope-400-700-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ asset('fonts/cormorant-sc-700-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/cormorant-garamond-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('css/fonts.css') }}?v={{ filemtime(public_path('css/fonts.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
-<script type="application/ld+json">{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'Organization',
-    'name' => 'Harot Kozmetik',
-    'url' => url('/'),
-    'logo' => asset('img/icon-512.png'),
-    'foundingDate' => '1995',
-    'email' => setting('contact.email', 'info@harotkozmetik.com'),
-    'telephone' => setting('contact.phone', '+90 242 321 48 35'),
-    'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Topçular, Aspendos Blv. No:157', 'postalCode' => '07300', 'addressLocality' => 'Muratpaşa', 'addressRegion' => 'Antalya', 'addressCountry' => 'TR'],
-    'sameAs' => array_values(array_filter((array) setting('social', []))),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@php
+    $orgLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => 'Harot Kozmetik',
+        'url' => url('/'),
+        'logo' => asset('img/icon-512.png'),
+        'foundingDate' => '1995',
+        'email' => setting('contact.email', 'info@harotkozmetik.com'),
+        'telephone' => setting('contact.phone', '+90 242 321 48 35'),
+        'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Topçular, Aspendos Blv. No:157', 'postalCode' => '07300', 'addressLocality' => 'Muratpaşa', 'addressRegion' => 'Antalya', 'addressCountry' => 'TR'],
+        'sameAs' => array_values(array_filter((array) setting('social', []))),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($orgLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @stack('head')
 </head>
-<body>
+<body class="theme-luxe">
+<script>document.documentElement.classList.add('js');</script>
 <a class="skip" href="#main">{{ __('İçeriğe geç') }}</a>
 @include('partials.topbar')
+<div class="site-header" id="site-header">
+  @include('partials.header')
+</div>
 @yield('hero')
 <main id="main">
 @yield('content')

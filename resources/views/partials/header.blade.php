@@ -1,7 +1,7 @@
 @php($r = request()->route()?->getName() ?? '')
 <header class="wrap header">
   <a class="brand" href="{{ lroute('home') }}">
-    <img src="{{ asset('img/harot-logo.png') }}" alt="" width="60" height="60">
+    <img src="{{ asset('img/harot-logo.png') }}" alt="" width="52" height="52">
     <span class="d">Harot<small>{{ __('Kozmetik') }}</small></span>
     <span class="sr-only">{{ __('Ana sayfa') }}</span>
   </a>
@@ -11,5 +11,5 @@
       <a href="{{ lroute($name) }}" @if (str_ends_with($r, '.'.$name) || ($name === 'groups' && str_ends_with($r, '.group'))) aria-current="page" @endif>{{ $label }}</a>
     @endforeach
   </nav>
-  <a class="btn btn-dark" href="{{ lroute('quote') }}">{{ __('Teklif al') }}</a>
+  <a class="btn btn-gold" href="{{ lroute('quote') }}">{{ __('Teklif al') }}</a>
 </header>

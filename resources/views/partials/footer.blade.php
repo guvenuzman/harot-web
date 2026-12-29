@@ -3,7 +3,10 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="d" style="color:#fff;font-size:28px;line-height:32px">Harot Kozmetik</div>
+        <div class="brand-lockup">
+          <img src="{{ asset('img/harot-logo.png') }}" alt="" width="48" height="48">
+          <div class="d">Harot Kozmetik</div>
+        </div>
         <p style="margin:10px 0 0">{{ __('1995\'ten beri dünyanın dört bir yanındaki markalar için kozmetik üretimi.') }}</p>
         @if ($social = array_filter((array) setting('social', [])))
         <div class="social">

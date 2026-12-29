@@ -5,6 +5,6 @@
 @endsection
 
 @section('content')
-<section class="sec"><div class="wrap">@include('sections.group-cards')</div></section>
-<section class="sec-tight"><div class="wrap">@include('sections.two-paths')</div></section>
+<section class="sec reveal"><div class="wrap">@include('sections.group-cards')</div></section>
+<section class="sec-tight reveal"><div class="wrap">@include('sections.two-paths')</div></section>
 @endsection
