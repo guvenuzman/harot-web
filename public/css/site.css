@@ -219,7 +219,7 @@ dialog.lightbox .close{position:absolute;top:8px;inset-inline-end:8px;width:44px
 .check{display:flex;gap:10px;font-size:14px;line-height:20px;align-items:flex-start;grid-column:1/-1;font-weight:400;color:var(--text-2)}
 .check input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--gold-1)}
 .check a{color:var(--gold-2)}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.hp{position:absolute!important;inset-inline-start:-9999px!important;width:1px;height:1px;overflow:hidden}
 .alert{grid-column:1/-1;border-radius:var(--r-sm);padding:16px 18px;font-weight:600}
 .alert-ok{background:rgba(215,224,122,.1);border-inline-start:4px solid var(--lime);color:var(--paper)}
 .alert-err{background:rgba(226,75,59,.12);border-inline-start:4px solid var(--flame);color:var(--paper)}
