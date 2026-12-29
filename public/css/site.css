@@ -46,6 +46,14 @@ h1,h2,h3{margin:0;font-weight:600}
 .prose h2{font-size:32px;line-height:1.2}.prose h3{font-size:24px;line-height:1.25}
 .prose img{border-radius:var(--r-md);margin:24px 0}
 .prose a{color:var(--gold-2)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+.prose table{width:100%;min-width:560px;border-collapse:collapse;margin:0 0 18px;font-size:14px;line-height:1.45}
+.table-wrap table{margin:0}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+.prose th{color:var(--gold-2);font-weight:600}
+.prose code{font-size:.92em}
+.legal-note{grid-column:1/-1;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--muted);font-weight:400}
+.legal-note a{color:var(--gold-2)}
 
 /* Layout */
 .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:28px}
@@ -224,6 +232,7 @@ dialog.lightbox .close{position:absolute;top:8px;inset-inline-end:8px;width:44px
 .alert-ok{background:rgba(215,224,122,.1);border-inline-start:4px solid var(--lime);color:var(--paper)}
 .alert-err{background:rgba(226,75,59,.12);border-inline-start:4px solid var(--flame);color:var(--paper)}
 .contact-lines{display:grid;gap:10px;font-weight:600}.contact-lines a{color:var(--gold-2);text-decoration:none}.contact-lines a:hover{color:var(--gold-3)}
+.contact-card .legal-note{margin-top:18px}
 
 /* Product detail */
 .group-visual{border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);background:var(--forest-3);box-shadow:var(--glow)}
