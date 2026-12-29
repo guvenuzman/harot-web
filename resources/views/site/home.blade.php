@@ -33,7 +33,7 @@
   <div class="wrap">
     <p class="quote-big">“{{ __('Yenilikçi üretim merkezi: güvenli, hijyenik ve yüksek teknolojili kozmetik fabrikası') }}”</p>
     <div class="grid g3">
-      @foreach ([['dolum', __('Otomatik dolum'), __('Serum, krem ve şampuan hatları')], ['kalite-kontrol', __('Kalite kontrol'), __('Her partide numune ve test')], ['paketleme', __('Paketleme'), __('Kutulama, kolileme, paletleme')]] as [$img, $t, $d])
+      @foreach ([['otomatik-dolum-v2', __('Otomatik dolum'), __('Serum, krem ve şampuan hatları')], ['kalite-kontrol-v2', __('Kalite kontrol'), __('Her partide numune ve test')], ['paketleme', __('Paketleme'), __('Kutulama, kolileme, paletleme')]] as [$img, $t, $d])
         <figure class="shot"><img src="{{ asset("img/$img.webp") }}" alt="{{ $t }}" loading="lazy" width="400" height="440"><figcaption><div class="d">{{ $t }}</div><span>{{ $d }}</span></figcaption></figure>
       @endforeach
     </div>

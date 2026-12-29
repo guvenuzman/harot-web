@@ -1,6 +1,6 @@
 @php
     $mp4 = upload_url(setting('video.mp4'));
-    $poster = upload_url(setting('video.poster')) ?? asset('img/dolum.webp');
+    $poster = upload_url(setting('video.poster')) ?? asset('img/otomatik-dolum-v2.webp');
     $yt = setting('video.youtube');
 @endphp
 <div class="vid">
