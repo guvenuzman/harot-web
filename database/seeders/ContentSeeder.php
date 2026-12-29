@@ -55,6 +55,7 @@ class ContentSeeder extends Seeder
                 'poster' => $this->asset('uretim-poster.jpg', 'video'),
                 'youtube' => 'https://www.youtube.com/shorts/TTPYhhm4Mso',
             ],
+            'social' => config('site.social'),
         ];
         foreach ($defaults as $key => $value) {
             if (! Setting::where('key', $key)->exists()) {

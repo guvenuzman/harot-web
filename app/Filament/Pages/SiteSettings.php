@@ -50,6 +50,7 @@ class SiteSettings extends Page
         foreach (self::KEYS as $key) {
             $values[$key] = Setting::get($key, []);
         }
+        $values['social'] = array_merge(config('site.social', []), array_filter((array) ($values['social'] ?? [])));
         $this->form->fill($values);
     }
 
@@ -74,8 +75,12 @@ class SiteSettings extends Page
                 ]),
                 Tab::make('Sosyal medya')->icon(Heroicon::OutlinedShare)->schema([
                     Section::make()->columns(2)->schema([
-                        TextInput::make('social.instagram')->label('Instagram')->url(),
-                        TextInput::make('social.facebook')->label('Facebook')->url(),
+                        TextInput::make('social.instagram')->label('Instagram')->url()
+                            ->placeholder('https://www.instagram.com/haremskozmetik/')
+                            ->helperText('Boş bırakılırsa varsayılan Instagram bağlantısı kullanılır.'),
+                        TextInput::make('social.facebook')->label('Facebook')->url()
+                            ->placeholder('https://www.facebook.com/harotkozmetik')
+                            ->helperText('Boş bırakılırsa varsayılan Facebook bağlantısı kullanılır.'),
                         TextInput::make('social.youtube')->label('YouTube')->url(),
                         TextInput::make('social.linkedin')->label('LinkedIn')->url(),
                         TextInput::make('social.tiktok')->label('TikTok')->url(),

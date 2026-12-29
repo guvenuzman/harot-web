@@ -6,5 +6,6 @@
       <a href="mailto:{{ setting('contact.email', 'info@harotkozmetik.com') }}">{{ setting('contact.email', 'info@harotkozmetik.com') }}</a>
       <span class="hours">{{ tsetting('contact.hours', __('Pzt–Cuma 09:00–17:00')) }}</span>
     </div>
+    @include('partials.social', ['compact' => true])
   </div>
 </div>

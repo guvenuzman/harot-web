@@ -258,7 +258,11 @@ dialog.lightbox .close{position:absolute;top:8px;inset-inline-end:8px;width:44px
 .footer ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
 .footer .bottom{margin-top:40px;border-top:1px solid var(--forest-line);padding-top:18px;font-size:13px;color:var(--on-dark-muted);display:flex;flex-wrap:wrap;gap:8px 20px}
 .footer .bottom a{color:var(--on-dark-muted)}
-.social{display:flex;gap:10px;margin-top:16px}.social a{display:inline-flex;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--gold-2)}
+.social{display:flex;gap:10px;margin-top:16px}.social a{display:inline-flex;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;color:var(--gold-2);text-decoration:none}
+.social a:hover{color:var(--gold-3);border-color:var(--gold-1);text-decoration:none}
+.topbar .social{margin:0;gap:8px}
+.topbar .social a{width:32px;height:32px}
+.footer .social a:hover{text-decoration:none}
 .wa{position:fixed;inset-inline-end:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--gold-btn);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(201,162,39,.45)}
 .wa:hover{filter:brightness(1.08)}
 .wa svg{stroke:var(--ink-text)}

@@ -19,6 +19,12 @@ return [
     // Form bildirimlerinin varsayılan alıcısı (panelden değiştirilebilir).
     'form_recipient' => env('SITE_FORM_RECIPIENT', 'info@haremskozmetik.com'),
 
+    // Panelde sosyal medya boş bırakılırsa kullanılan varsayılan bağlantılar.
+    'social' => [
+        'instagram' => 'https://www.instagram.com/haremskozmetik/',
+        'facebook' => 'https://www.facebook.com/harotkozmetik',
+    ],
+
     // Dile göre çevrilen adres parçaları. AR ve RU, İngilizce adresleri kullanır.
     'slugs' => [
         'production' => ['tr' => 'fason-uretim', 'en' => 'contract-manufacturing'],
