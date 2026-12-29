@@ -86,7 +86,7 @@
       @if ($fair && ! empty($fair->images))
         <img class="fair-ph" src="{{ upload_url($fair->images[0]) }}" alt="{{ $fair->t('title') }}" loading="lazy">
       @endif
-      <a class="link" href="{{ lroute('about') }}#fuarlar" style="margin-top:20px">{{ __('Fuarlarımız') }} →</a>
+      <a class="link" href="{{ lroute('about') }}#fuarlar" style="margin-top:20px">{{ __('Fuarlarımız') }} <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -96,7 +96,7 @@
   <div class="wrap grid g-side">
     <div>
       <h2 class="h2">{{ __('Sık sorulan sorular') }}</h2>
-      <p style="margin-top:20px"><a class="link" href="{{ lroute('production') }}#sss">{{ __('Tüm sorular') }} →</a></p>
+      <p style="margin-top:20px"><a class="link" href="{{ lroute('production') }}#sss">{{ __('Tüm sorular') }} <span class="arr" aria-hidden="true">→</span></a></p>
     </div>
     @include('sections.faq')
   </div>

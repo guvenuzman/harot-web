@@ -30,8 +30,16 @@
 <meta name="theme-color" content="#18210F">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/icon-32.png') }}">
 <link rel="apple-touch-icon" href="{{ asset('img/icon-180.png') }}">
+@if ($loc === 'ar')
+<link rel="preload" href="{{ asset('fonts/cairo-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/noto-naskh-arabic.woff2') }}" as="font" type="font/woff2" crossorigin>
+@elseif ($loc === 'ru')
+<link rel="preload" href="{{ asset('fonts/manrope-400-700-cyrillic.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/cormorant-garamond-cyrillic.woff2') }}" as="font" type="font/woff2" crossorigin>
+@else
 <link rel="preload" href="{{ asset('fonts/manrope-400-700-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ asset('fonts/cormorant-garamond-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+@endif
 <link rel="stylesheet" href="{{ asset('css/fonts.css') }}?v={{ filemtime(public_path('css/fonts.css')) }}">
 <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
 @php

@@ -27,18 +27,28 @@ class SiteTest extends TestCase
     public function test_public_pages_render_in_both_languages(): void
     {
         foreach (['/', '/fason-uretim', '/urun-gruplari', '/urun-gruplari/cilt-bakim', '/kalite-ve-belgeler', '/kurumsal', '/iletisim', '/teklif-al', '/cerez-politikasi',
-            '/en', '/en/contract-manufacturing', '/en/product-groups', '/en/product-groups/sabunlar', '/en/quality-and-certificates', '/en/about-us', '/en/contact', '/en/get-a-quote'] as $url) {
+            '/en', '/en/contract-manufacturing', '/en/product-groups', '/en/product-groups/sabunlar', '/en/quality-and-certificates', '/en/about-us', '/en/contact', '/en/get-a-quote',
+            '/ru', '/ru/contract-manufacturing', '/ru/product-groups', '/ru/product-groups/cilt-bakim', '/ru/quality-and-certificates', '/ru/about-us', '/ru/contact', '/ru/get-a-quote',
+            '/ar', '/ar/contract-manufacturing', '/ar/product-groups', '/ar/product-groups/sabunlar', '/ar/quality-and-certificates', '/ar/about-us', '/ar/contact', '/ar/get-a-quote'] as $url) {
             $this->get($url)->assertOk();
         }
-        $this->get('/en')->assertSee('lang="en"', false)->assertSee('hreflang="tr"', false);
-        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/product-groups/cilt-bakim');
+        $this->get('/en')->assertSee('lang="en"', false)->assertSee('hreflang="tr"', false)->assertSee('hreflang="ru"', false)->assertSee('hreflang="ar"', false);
+        $this->get('/ru')->assertSee('lang="ru"', false)->assertSee('dir="ltr"', false)->assertSee('Контрактное производство');
+        $this->get('/ar')->assertSee('lang="ar"', false)->assertSee('dir="rtl"', false)->assertSee('التصنيع التعاقدي');
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/en/product-groups/cilt-bakim')->assertSee('/ru/product-groups/cilt-bakim')->assertSee('/ar/product-groups/cilt-bakim');
+    }
+
+    public function test_admin_content_falls_back_to_english_for_ru_and_ar(): void
+    {
+        $this->get('/ru/product-groups/cilt-bakim')->assertSee('Skin Care')->assertDontSee('Cilt Bakım');
+        $this->get('/ar/product-groups/cilt-bakim')->assertSee('Skin Care')->assertDontSee('Cilt Bakım');
     }
 
     public function test_inactive_and_unknown_pages_are_404(): void
     {
         $this->get('/kvkk')->assertNotFound();          // taslak, yayında değil
         $this->get('/kurumsal-olmayan')->assertNotFound();
-        $this->get('/ar')->assertNotFound();             // AR henüz yayında değil
+        $this->get('/de')->assertNotFound();
     }
 
     public function test_quote_form_saves_and_mails(): void

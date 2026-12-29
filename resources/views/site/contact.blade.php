@@ -22,7 +22,7 @@
       <p class="eyebrow">{{ __('Markamız') }}</p>
       <h2 class="h3" style="margin-bottom:14px">Harem's Ottoman</h2>
       <p class="muted" style="margin:0 0 24px">{{ __('Bayilik ve distribütörlük başvuruları için Harem\'s Kozmetik sitesini ziyaret edin.') }}</p>
-      <a class="link" href="https://haremskozmetik.com" rel="noopener">haremskozmetik.com →</a>
+      <a class="link" href="https://haremskozmetik.com" rel="noopener">haremskozmetik.com <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

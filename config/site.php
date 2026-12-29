@@ -12,7 +12,7 @@ return [
         'ru' => ['name' => 'Русский', 'short' => 'RU', 'dir' => 'ltr'],
     ],
 
-    'enabled_locales' => array_filter(explode(',', env('SITE_LOCALES', 'tr,en'))),
+    'enabled_locales' => array_filter(explode(',', env('SITE_LOCALES', 'tr,en,ar,ru'))),
 
     'default_locale' => 'tr',
 
