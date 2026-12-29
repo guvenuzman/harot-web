@@ -47,7 +47,7 @@ class ContentSeeder extends Seeder
                 'whatsapp' => '905548829717',
                 'email' => 'info@harotkozmetik.com',
                 'address' => "Topçular, Aspendos Blv. No:157\n07300 Muratpaşa / Antalya",
-                'hours' => ['tr' => 'Pzt–Cuma 09:00–17:00', 'en' => 'Mon–Fri 09:00–17:00 (GMT+3)'],
+                'hours' => ['tr' => 'Pzt–Cuma 09:00–17:00', 'en' => 'Mon–Fri 09:00–17:00 (GMT+3)', 'ru' => 'Пн–Пт 09:00–17:00 (GMT+3)', 'ar' => 'الإثنين–الجمعة 09:00–17:00 (GMT+3)'],
             ],
             'video' => [
                 'mp4' => $this->asset('uretim.mp4', 'video'),

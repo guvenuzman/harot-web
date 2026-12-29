@@ -33,13 +33,49 @@ if (! function_exists('setting')) {
     }
 }
 
+if (! function_exists('localized_value')) {
+    /**
+     * Çok dilli diziden metin seçer: geçerli dil → (AR/RU ise EN) → varsayılan dil.
+     *
+     * @param  array<string, mixed>  $values
+     */
+    function localized_value(array $values, ?string $locale = null): ?string
+    {
+        $locale ??= app()->getLocale();
+        $order = [$locale];
+        if (! in_array($locale, ['tr', 'en'], true)) {
+            $order[] = 'en';
+        }
+        $order[] = config('site.default_locale');
+
+        foreach (array_unique($order) as $code) {
+            $value = $values[$code] ?? null;
+            if (filled($value) && is_string($value)) {
+                return $value;
+            }
+        }
+
+        return null;
+    }
+}
+
 if (! function_exists('tsetting')) {
-    /** Çok dilli ayar ("home.title" gibi): geçerli dilin metni, boşsa $fallback (çeviri dosyasındaki varsayılan). */
+    /** Çok dilli ayar ("home.title" gibi): geçerli dil, AR/RU için EN, boşsa $fallback. */
     function tsetting(string $key, ?string $fallback = null): ?string
     {
-        $value = Setting::get("$key.".app()->getLocale());
+        $locale = app()->getLocale();
+        $value = Setting::get("$key.$locale");
+        if (filled($value)) {
+            return $value;
+        }
+        if (! in_array($locale, ['tr', 'en'], true)) {
+            $en = Setting::get("$key.en");
+            if (filled($en)) {
+                return $en;
+            }
+        }
 
-        return filled($value) ? $value : $fallback;
+        return $fallback;
     }
 }
 

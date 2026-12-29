@@ -3,9 +3,9 @@
 namespace App\Models\Concerns;
 
 /**
- * JSON sütunlarda {"tr": "...", "en": "..."} şeklinde çok dilli içerik.
+ * JSON sütunlarda {"tr": "...", "en": "...", "ar": "...", "ru": "..."} şeklinde çok dilli içerik.
  * $translatable dizisindeki alanlar array olarak cast edilir.
- * Okurken: $model->t('title') geçerli dili, yoksa Türkçeyi döndürür.
+ * Okurken: geçerli dil, yoksa (AR/RU için) İngilizce, yoksa varsayılan dil (TR).
  */
 trait HasTranslations
 {
@@ -19,13 +19,7 @@ trait HasTranslations
     public function t(string $field, ?string $locale = null): ?string
     {
         $values = $this->getAttribute($field) ?? [];
-        $locale ??= app()->getLocale();
 
-        $value = $values[$locale] ?? null;
-        if (blank($value)) {
-            $value = $values[config('site.default_locale')] ?? null;
-        }
-
-        return $value;
+        return localized_value($values, $locale);
     }
 }

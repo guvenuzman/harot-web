@@ -1,5 +1,5 @@
 @php
-    $items = collect((array) setting('stats.items', []))->map(fn ($i) => [$i['value'] ?? '', $i['label'][app()->getLocale()] ?? ($i['label'][config('site.default_locale')] ?? '')])->filter(fn ($i) => $i[0] !== '');
+    $items = collect((array) setting('stats.items', []))->map(fn ($i) => [$i['value'] ?? '', localized_value((array) ($i['label'] ?? [])) ?? ''])->filter(fn ($i) => $i[0] !== '');
     if ($items->isEmpty()) {
         $items = collect([
             ['30+', __('yıllık üretim tecrübesi')],

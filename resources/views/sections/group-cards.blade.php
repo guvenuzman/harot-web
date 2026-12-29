@@ -2,8 +2,8 @@
 <div class="grid auto-340">
   @foreach ($groups as $i => $g)
     <a class="card" href="{{ lroute('group', $g) }}">
-      <div class="ph" style="background:{{ $g->bg_color ?: $bgs[$i % count($bgs)] }}"><img src="{{ upload_url($g->image) }}" alt="" loading="lazy" width="400" height="300"></div>
-      <div class="cb"><h3 class="d">{{ $g->t('name') }}</h3><p>{{ $g->t('summary') }}</p><span class="more">{{ __('Detaylı bilgi') }} →</span></div>
+      <div class="ph" style="background:{{ $g->bg_color ?: $bgs[$i % count($bgs)] }}"><img src="{{ upload_url($g->image) }}" alt="{{ $g->t('name') }}" loading="lazy" width="400" height="300"></div>
+      <div class="cb"><h3>{{ $g->t('name') }}</h3><p>{{ $g->t('summary') }}</p><span class="more">{{ __('Detaylı bilgi') }} <span class="arr" aria-hidden="true">→</span></span></div>
     </a>
   @endforeach
 </div>
